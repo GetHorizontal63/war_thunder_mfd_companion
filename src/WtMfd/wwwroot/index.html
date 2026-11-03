@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#050807">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>WT MFD</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="status-bar">
+    <span id="link" class="link-down">NO GAME</span>
+    <span id="vehicle"></span>
+    <span class="spacer"></span>
+    <button data-panes="1" title="One MFD">1</button>
+    <button data-panes="2" title="Two MFDs">2</button>
+    <button data-panes="3" data-orientation="h" title="Three MFDs side by side">3H</button>
+    <button data-panes="3" data-orientation="v" title="Three MFDs stacked">3V</button>
+    <button data-panes="4" title="Four MFDs">4</button>
+  </header>
+  <main id="panes"></main>
+  <div id="full-view" hidden>
+    <div id="full-stage"></div>
+    <div id="full-keys">
+      <button data-shape="square">SQUARE</button>
+      <button data-shape="circle">CIRCLE</button>
+      <button id="full-exit">EXIT</button>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
