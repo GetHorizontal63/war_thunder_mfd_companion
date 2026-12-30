@@ -131,7 +131,7 @@ Both devices must be on the same network. To skip typing it, make a shortcut to 
 
 ### Android app
 
-The Android app shows the MFD full screen, keeps the screen on and remembers your PC, so you only set it up once. It needs Android 8 or newer. There's no ready-made download yet, so build `WtMfd.apk` first: see [Build the Android app](#build-android).
+The Android app shows the MFD full screen, keeps the screen on and remembers your PC, so you only set it up once. It needs Android 8 or newer. Download [`WtMfd.apk`](publish/WtMfd.apk), or [build it yourself](#build-android).
 
 1. Copy `WtMfd.apk` to the phone and open it. Android asks you to allow installs from that source the first time.
 2. Start the app on the gaming PC with `.\WtMfd.exe --lan`.
