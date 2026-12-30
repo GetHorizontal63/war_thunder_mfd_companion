@@ -127,6 +127,18 @@ If the MFD stops updating while the game is in front, run War Thunder in **borde
 
 Both devices must be on the same network. To skip typing it, make a shortcut to `WtMfd.exe` and add ` --lan` to the end of its **Target** box.
 
+<a id="android"></a>
+
+### Android app
+
+The Android app shows the MFD full screen, keeps the screen on and remembers your PC, so you only set it up once. It needs Android 8 or newer. There's no ready-made download yet, so build `WtMfd.apk` first: see [Build the Android app](#build-android).
+
+1. Copy `WtMfd.apk` to the phone and open it. Android asks you to allow installs from that source the first time.
+2. Start the app on the gaming PC with `.\WtMfd.exe --lan`.
+3. Connect the phone to the same network, open **WT MFD** and tap **FIND MY PC**. If it isn't found, type the address the console prints.
+
+After that, opening the app goes straight to your MFD with the layout you last used. Press **Back** to reload, change PC or close the app.
+
 <a id="multiple-screens"></a>
 
 ### Multiple MFD screens
@@ -425,6 +437,20 @@ dotnet test
 dotnet publish src/WtMfd -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true -o publish
 ```
 
+<a id="build-android"></a>
+
+#### Build the Android app
+
+Requires Android Studio with the Android 15 (API 35) platform and build-tools installed. In PowerShell:
+
+```
+.\android\build.ps1
+```
+
+This writes `publish\WtMfd.apk`. The first build creates a signing key in `android\signing`, which git ignores. Keep it private and backed up: a phone only accepts an update signed with the same key. For an update, raise the version, for example `-VersionName 1.1 -VersionCode 2`.
+
+The app is a full-screen web view of the same page the PC serves, so it has no copy of the UI to keep in step.
+
 #### Data flow
 
 `TelemetryHub` polls the game once, however many screens are open, and pushes to browsers over server-sent events: flight data at `--rate`, everything else at 2 Hz like the game's own map page. The UI is plain ES modules with no build step, embedded in the exe.
@@ -462,6 +488,7 @@ src/WtMfd/wwwroot/js/posture.js     NATO, RUS and SHAPE site symbols
 src/WtMfd/wwwroot/js/pages/         One file per page
 src/WtMfd/wwwroot/overlays/         Nuclear Escalation maps and site positions
 tests/WtMfd.Tests/                  Unit tests
+android/                            Android app and its build script
 docs/img/                           Pictures used in this guide
 ```
 
